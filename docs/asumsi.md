@@ -22,8 +22,8 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Pertanyaan: Apakah peminjaman pukul 09:00-11:00 dan 11:00-13:00 pada aset yang sama termasuk bentrok?
 - Keputusan: Tidak bentrok, jika waktu selesai peminjaman pertama sama dengan waktu mulai peminjaman berikutnya.
 - Alasan: Aset dapat langsung digunakan peminjam berikutnya setelah waktu peminjaman sebelumnya selesai.
-- Dampak ke kode: Metode validasi bentrok pada proses peminjaman.
-- Tes yang membuktikan: `BentrokBatasWaktuTest`
+- Dampak ke kode: Metode `bentrok()` pada kelas `JadwalPeminjaman`.
+- Tes yang membuktikan: `BatasBentrokTest.selesaiSamaDenganMulai()`
 
 ## A-02: Prhitungan keterlambatan
 - Pertanyaan: Bagaimana denda dihitung bila terlambat 1 menit atau 25 jam?
