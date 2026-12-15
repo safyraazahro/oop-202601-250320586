@@ -1,6 +1,10 @@
 package id.ac.upb.asetpinjam.model;
 
+import id.ac.upb.asetpinjam.exception.StatusTidakSahException;
 import java.time.LocalDateTime;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Satu pengajuan peminjaman aset oleh seorang peminjam pada rentang waktu tertentu.
@@ -59,10 +63,40 @@ public class Peminjaman {
     }
 
     /**
-     * TODO minggu 9: pindahkan ke status baru hanya jika perpindahan sah menurut
-     * docs/aturan-bisnis.md. Jika tidak sah, lempar StatusTidakSahException (dengan pesan jelas).
+     * Daftar perpindahan status yang sah, mengikuti docs/aturan-bisnis.md.
+     * Status akhir (DITOLAK, DIBATALKAN, DIKEMBALIKAN) tidak punya tujuan.
+     */
+    private static final Map<StatusPeminjaman, Set<StatusPeminjaman>> PERPINDAHAN_SAH =
+            new EnumMap<>(StatusPeminjaman.class);
+
+    static {
+        PERPINDAHAN_SAH.put(StatusPeminjaman.DIAJUKAN,
+                Set.of(StatusPeminjaman.DISETUJUI, StatusPeminjaman.DITOLAK));
+        PERPINDAHAN_SAH.put(StatusPeminjaman.DISETUJUI,
+                Set.of(StatusPeminjaman.DIPINJAM, StatusPeminjaman.DIBATALKAN));
+        PERPINDAHAN_SAH.put(StatusPeminjaman.DIPINJAM,
+                Set.of(StatusPeminjaman.DIKEMBALIKAN, StatusPeminjaman.TERLAMBAT));
+        PERPINDAHAN_SAH.put(StatusPeminjaman.TERLAMBAT,
+                Set.of(StatusPeminjaman.DIKEMBALIKAN));
+    }
+
+    /**
+     * Memindahkan status hanya bila perpindahannya sah menurut docs/aturan-bisnis.md.
+     * Bila tidak sah, status lama tetap dipertahankan dan dilempar StatusTidakSahException
+     * yang pesannya menyebut status asal dan status tujuan.
      */
     public void ubahStatus(StatusPeminjaman baru) {
-        throw new UnsupportedOperationException("TODO minggu 9: Peminjaman.ubahStatus");
+        if (baru == null) {
+            throw new IllegalArgumentException("status baru tidak boleh null");
+        }
+
+        Set<StatusPeminjaman> tujuanSah =
+                PERPINDAHAN_SAH.getOrDefault(this.status, Set.of());
+
+        if (!tujuanSah.contains(baru)) {
+            throw new StatusTidakSahException(this.status, baru);
+        }
+
+        this.status = baru;
     }
 }
