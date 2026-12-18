@@ -30,7 +30,7 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Keputusan: Keterlambatan sebagian hari dibulatkan ke atas. Terlambat 1 menit dihitung 1 hari, sedangkan 25 jam dihitung 2 hari.
 - Alasan: Agar setiap keterlambatan tetap mendapatkan perhitungan denda secara adil dan konsisten.
 - Dampak ke kode:  Konversi durasi keterlambatan sebelum memanggil hitungDenda().
-- Tes yang membuktikan: `PembulatanHariTerlambat.`
+- Tes yang membuktikan: `PabrikAsetDanDendaTest.layananDendaMembulatkanKeterlambatanKeAtas`.
 
 ## A-03: Peminjaman aset yang sama pada hari yang sama
 - Pertanyaan: Bolehkah satu peminjam meminjam aset yang sama dua kali pada hari yang sama?
@@ -76,5 +76,12 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Pertanyaan: Bagaimana cara menghitung denda progresif agar semakin besar ketika keterlambatan bertambah?
 - Keputusan: Menggunakan denda flat ditambah tambahan sebesar 10% untuk setiap hari keterlambatan dari total denda flat.
 - Alasan: Agar denda semakin meningkat sesuai jumlah hari keterlambatan dan tidak lebih murah dari denda flat.
-- Dampak ke kode: Kelas `DendaProgresif`, metode `hitung()`.
-- Tes yang membuktikan: `Minggu05AbstraksiTest`.
+- Dampak ke kode: Kelas `DendaProgresif`, metode `hitung()`, serta pemakaian kedua strategi lewat `LayananDenda`.
+- Tes yang membuktikan: `Minggu05AbstraksiTest`, `PabrikAsetDanDendaTest.layananDendaMengikutiStrategiYangDisuntikkan`, dan `PabrikAsetDanDendaTest.dendaTiapJenisMengikutiTarifVarianSaya`.
+
+## A-09: Pintu masuk Factory dan Strategy
+- Pertanyaan: Di mana validasi masukan diletakkan agar `AsetFactory` dan `LayananDenda` tetap satu pintu kesalahan?
+- Keputusan: `AsetFactory.buat` memeriksa jenis null dan jumlah atribut sebelum konstruksi, membungkus kegagalan parsing angka dan enum menjadi `IllegalArgumentException` berpesan, dan menyerahkan validasi isi (kapasitas minimal 1, teks tidak kosong) kepada konstruktor model. `LayananDenda` menerima `AturanDenda` hanya lewat konstruktor dan menolak null.
+- Alasan: Semua masukan tidak valid keluar sebagai satu jenis exception sesuai aturan pasti minggu 10, sementara aturan isi tetap tunggal di model sehingga tidak ada dua tempat yang memvalidasi hal yang sama.
+- Dampak ke kode: `AsetFactory.buat`, konstruktor dan `hitung` pada `LayananDenda`.
+- Tes yang membuktikan: `PabrikAsetDanDendaTest.factoryMenolakJumlahAtributSalah`, `factoryMenolakKapasitasBukanAngka`, `factoryMenolakRisikoTidakDikenal`, `layananDendaMenolakAturanNull`.

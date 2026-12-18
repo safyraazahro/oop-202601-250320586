@@ -1,5 +1,5 @@
 name: CI
-run-name: "Minggu 9: Exception Handling"
+run-name: "Minggu 10: Design Pattern dan Testing"
 on:
   push:
   pull_request:

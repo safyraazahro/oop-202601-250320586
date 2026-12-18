@@ -7,6 +7,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import id.ac.upb.asetpinjam.TestSupport;
 import id.ac.upb.asetpinjam.config.Varian;
 import id.ac.upb.asetpinjam.jadwal.JadwalPeminjaman;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -16,6 +17,7 @@ import org.junit.jupiter.api.Test;
  * Peminjaman yang selesai tepat ketika peminjaman berikutnya dimulai
  * tidak dianggap bentrok.
  */
+@Tag("week9")
 class BatasBentrokTest {
 
     @Test
